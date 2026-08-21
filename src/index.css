@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --color-maroon: #650C16;
+  --color-maroon-deep: #4a0810;
+  --color-maroon-light: #7e1420;
+  --color-gold: #D5A624;
+  --color-gold-light: #E8C253;
+  --color-gold-soft: #F4DF9A;
+  /* Darker gold for small text on light backgrounds (accessible contrast) */
+  --color-gold-deep: #8A6205;
+  --color-cream: #FFF8EC;
+  --color-cream-deep: #F5ECD8;
+  --color-charcoal: #171717;
+  --color-wa: #2F7A4A;
+  --color-wa-dark: #225E38;
+
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --animate-fade-up: fadeUp 0.8s ease-out both;
+  --animate-fade-in: fadeIn 1s ease-out both;
+  --animate-slow-zoom: slowZoom 14s ease-in-out infinite alternate;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 3s linear infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(4deg); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ---------- Base ---------- */
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--color-charcoal);
+}
+
+/* Body text */
+body, p, span, li, td, th, label, figcaption, blockquote {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* Reveal-on-scroll (driven by IntersectionObserver in components) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Minimalist background treatments (kept subtle so imagery stays hero) */
+.pattern-dots {
+  background-image: radial-gradient(rgba(23,23,23,0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Gold divider ornament */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.gold-divider::before,
+.gold-divider::after {
+  content: "";
+  height: 1px;
+  flex: 0 0 60px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+/* Card hover lift */
+.card-lift {
+  transition: transform 0.5s cubic-bezier(.2,.7,.2,1), box-shadow 0.5s ease;
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -20px rgba(23,23,23,0.25);
+}
+
+/* Image zoom on hover */
+.img-zoom { overflow: hidden; }
+.img-zoom img {
+  transition: transform 1.1s cubic-bezier(.2,.7,.2,1);
+}
+.img-zoom:hover img { transform: scale(1.08); }
+
+/* Hide scrollbar for horizontal gallery on mobile */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Accessibility: focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+
+/* Arch frame for hero */
+.arch-frame {
+  clip-path: path('M 0 100 L 0 140 A 220 220 0 0 1 440 140 L 440 100 L 440 440 L 0 440 Z');
+}
